@@ -1,24 +1,47 @@
-# README
+# Project Setup Guide
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Prerequisites
 
-Things you may want to cover:
+- Ruby (check Gemfile for required version)
+- Rails
+- PostgreSQL (or your database of choice)
 
-* Ruby version
+## Getting Started
 
-* System dependencies
+1. **Install dependencies**
+   ```bash
+   bundle install
+   ```
 
-* Configuration
+2. **Set up environment variables**
+   ```bash
+   cp .env.example .env.development
+   ```
 
-* Database creation
+   Edit `.env.development` and add your actual values:
+   ```
+   API_URL=your_api_url_here
+   API_CLIENT_ID=your_client_id_here
+   API_CLIENT_SECRET=your_client_secret_here
+   APP_URL=http://localhost:5173
+   ```
 
-* Database initialization
+3. **Set up the database**
+   ```bash
+   rails db:create
+   rails db:migrate
+   ```
 
-* How to run the test suite
+4. **Start the application**
+   ```bash
+   rails server
+   ```
 
-* Services (job queues, cache servers, search engines, etc.)
+5. **Access the application**
+   - Open http://localhost:3000 in your browser
 
-* Deployment instructions
+## Development
 
-* ...
+- The app runs on port 3000 by default
+- Environment variables are loaded from `.env.development`
+- Make sure your frontend app is running on port 5173 (as configured in APP_URL)
